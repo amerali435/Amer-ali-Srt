@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Subtitle & Translation Suite | Pro Version</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    /* هەموو ستیایلەکان (CSS) لێرەدان و وەک خۆیان ماونەتەوە */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Roboto',system-ui,sans-serif}
+    body{background:#0e1014;color:#e6e6e6;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:30px 15px}
+    h1{margin:20px 0 30px;font-weight:700;font-size:2.5rem;background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 4px 10px rgba(106,17,203,0.3)}
+    .tabs{display:flex;gap:12px;margin-bottom:30px;border-radius:25px;padding:5px;background:rgba(255,255,255,0.05);box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+    .tabs button{padding:10px 25px;border:none;border-radius:20px;background:transparent;color:#b3b3b3;font-weight:600;cursor:pointer;transition:.3s ease}
+    .tabs button.active{background:linear-gradient(90deg,#6a11cb 0%,#2575fc 100%);color:#fff;box-shadow:0 4px 12px rgba(37,117,252,0.4)}
+    .panel{display:none;width:100%;max-width:680px;animation:fade .6s cubic-bezier(.25,.8,.25,1)}
+    .panel.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:25px;padding:35px;backdrop-filter:blur(15px);box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+    h2{text-align:center;margin-bottom:25px;font-size:1.6rem}
+    .btn{width:100%;padding:15px;margin-top:20px;border:none;border-radius:15px;background:linear-gradient(45deg,#2575fc,#6a11cb);color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;transition:.4s cubic-bezier(.25,.8,.25,1);text-transform:uppercase}
+    .btn:disabled{background:#3a3a3a;cursor:not-allowed;box-shadow:none;transform:none}
+    .btn:not(:disabled):hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(37,117,252,0.4)}
+    input[type=file]{display:none}
+    .file-label{display:flex;align-items:center;justify-content:center;height:80px;padding:16px;border:3px dashed #6a11cb;border-radius:15px;cursor:pointer;font-weight:600;color:#ccc;transition:.3s;text-align:center;gap:10px;background:rgba(255,255,255,0.03)}
+    .file-label:hover{border-color:#2575fc;background:rgba(106,17,203,0.1)}
+    .file-label .material-icons{font-size:30px;color:#6a11cb}
+    select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#1c1e22;color:#e6e6e6;margin-top:15px;appearance:none;cursor:pointer}
+    .progress-ring{margin:30px auto;width:120px;height:120px;position:relative}
+    .progress-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+    .progress-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+    .progress-ring .bg{stroke:#2a2e34}
+    .progress-ring .progress{stroke:#2575fc;stroke-dasharray:345.575;stroke-dashoffset:345.575;transition:stroke-dashoffset .4s}
+    .progress-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:#fff}
+    .progress-subtext{font-size:0.75rem;font-weight:400;opacity:0.7}
+    .drop{height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;border:3px dashed #764ba2;transition:.3s;background:rgba(118,75,162,0.05);margin-bottom:15px}
+    .drop.hover{border-color:#667eea;background:rgba(102,126,234,0.1)}
+    .drop .material-icons{font-size:50px;color:rgba(255,255,255,.4);margin-bottom:8px}
+    #browseBtn2{margin-top:10px;padding:8px 20px;border-radius:20px;background:#333;color:#fff;border:none;cursor:pointer}
+    progress{width:100%;height:12px;-webkit-appearance:none;appearance:none;border-radius:6px;overflow:hidden;margin:20px 0}
+    progress::-webkit-progress-bar{background:#2a2e34}
+    progress::-webkit-progress-value{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)}
+    .preview{height:280px;border-radius:12px;background:#1c1e22;border:1px solid rgba(255,255,255,.1);padding:18px;font-size:14px;overflow-y:auto;white-space:pre-wrap;margin-top:10px;line-height:1.5;direction:ltr}
+    .actions{display:flex;gap:20px;margin-top:28px}
+    .actions button{flex:1;padding:16px;border-radius:30px;border:none;font-weight:600;transition:.3s;box-shadow:inset 0 0 0 2px #444;background:#1c1e22;color:#b3b3b3}
+    .actions button:hover:not(:disabled){background:#2a2e34;color:#fff;box-shadow:inset 0 0 0 2px #6a11cb}
+    .actions button.success{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;box-shadow:0 4px 15px rgba(118,75,162,0.4)}
+    .actions button .material-icons{font-size:20px;margin-right:8px;vertical-align:middle}
+  </style>
+</head>
+<body>
+
+<h1>Subtitle & Translation Suite | Pro Version</h1>
+
+<div class="tabs">
+  <button class="active" onclick="switchTab(event,'audioPanel')">Audio ➜ SRT</button>
+  <button onclick="switchTab(event,'ckbPanel')">SRT ➜ CKB Translation</button>
+</div>
+
+<div id="audioPanel" class="panel active">
+  <div class="card">
+    <h2 style="background:linear-gradient(90deg,#2575fc,#6a11cb);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Audio Transcription Service</h2>
+
+    <label for="audioFile" class="file-label">
+      <span class="material-icons">cloud_upload</span>
+      <span id="fileName1">Select an Audio File (MP3, WAV, M4A, etc.)</span>
+    </label>
+    <input type="file" id="audioFile" accept=".mp3,.wav,.m4a,.flac,.aac,.ogg"/>
+
+    <select id="langSel">
+      <option value="en">English (en)</option>
+      <option value="tr">Türkçe (tr)</option>
+      <option value="fa">فارسی (fa)</option>
+      <option value="ar">العربية (ar)</option>
+      <option value="ja">日本語 (ja)</option>
+      <option value="ko">한국어 (ko)</option>
+      <option value="es">Español (es)</option>
+    </select>
+
+    <button id="uploadBtn" class="btn">Start Transcription</button>
+
+    <div class="progress-ring" id="progressRing" style="display:none">
+      <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="progress" cx="50" cy="50" r="45"/></svg>
+      <div class="progress-text" id="progressText">0 %<span class="progress-subtext" id="progressSubText">Uploading...</span></div>
+    </div>
+
+    <button id="saveBtn1" class="btn" style="display:none">Save Generated .SRT File</button>
+  </div>
+</div>
+
+<div id="ckbPanel" class="panel">
+  <div class="card">
+    <h2 style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">SRT to Central Kurdish (CKB) Translator</h2>
+
+    <div class="drop" id="drop">
+      <span class="material-icons">subtitles</span>
+      <p id="dropTxt">Drop .SRT subtitle file here</p>
+      <button id="browseBtn2">Browse for .SRT File</button>
+    </div>
+    <input type="file" id="fileInput2" accept=".srt" hidden>
+
+    <select id="srcLang">
+      <option value="auto">Auto-detect Source Language</option>
+      <option value="en">English → CKB</option>
+      <option value="fa">Farsi/Persian → CKB</option>
+      <option value="tr">Türkçe/Turkish → CKB</option>
+      <option value="ar">Arabi/Arabic → CKB</option>
+      <option value="ja">Japanese → CKB</option>
+      <option value="ko">Korean → CKB</option>
+      <option value="es">Español → CKB</option>
+    </select>
+
+    <progress id="prog" max="100" value="0"></progress>
+    <div id="stat" style="font-size:0.9rem;opacity:0.8;min-height:1.2em">Ready.</div>
+
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;opacity:.9;margin-bottom:6px;margin-top:15px">
+      <span>Preview (Original Subtitles)</span><span id="counter">0 / 0</span>
+    </div>
+    <div class="preview" id="prev"></div>
+
+    <div class="actions">
+      <button id="goBtn" disabled><span class="material-icons">translate</span> Start Translation</button>
+      <button id="saveBtn2" disabled><span class="material-icons">save_alt</span> Save CKB Subtitles</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================== */
+/* TAB SWITCH                          */
+/* =========================================================== */
+function switchTab(ev,id){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  ev.currentTarget.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+/* =========================================================== */
+/* PANEL 1 – AUDIO ➜ SRT                    */
+/* =========================================================== */
+
+// ⚠️ وریای بن: ئەم کلیلی APIـیە لەم کۆدەدا بە ئاشکرا دەردەکەوێت!
+// لە ژینگەیەکی بەرهەمهێنانی پیشەییدا، پێویستە ئەم کلیلە لە سێرڤەرێکی سەلامەتدا هەڵبگیرێت و بەکاربهێنرێت.
+const ASSEMBLY_AI_KEY='12be0f8a30df4998ade095259de8bde1'; // 👈 پێویستە بگۆڕدرێت بۆ لۆجیکی سێرڤەر-ساید
+const ASSEMBLY_API_BASE_URL = 'https://api.assemblyai.com/v2';
+const TIMEOUT_POLL = 3000; // ماوەی پشکنین بە ms
+
+const fileInput1 = document.getElementById('audioFile');
+const fileLabel1 = document.getElementById('fileName1');
+const uploadBtn = document.getElementById('uploadBtn');
+const saveBtn1 = document.getElementById('saveBtn1');
+const ring = document.getElementById('progressRing');
+const progressTxt = document.getElementById('progressText');
+const progressSubTxt = document.getElementById('progressSubText');
+const circle = document.querySelector('#audioPanel .progress-ring .progress');
+const langSel = document.getElementById('langSel');
+
+const circumference = 2 * Math.PI * 45;
+circle.style.strokeDasharray = circumference;
+let srtText = '';
+
+/**
+ * Update the progress ring, text, and subtext.
+ * @param {number} percentage - The progress percentage (0-100).
+ * @param {string} subText - The status text to display below the percentage.
+ */
+function setProgress(percentage, subText = ''){
+  const p = Math.max(0, Math.min(100, percentage));
+  circle.style.strokeDashoffset = circumference - (p / 100) * circumference;
+  progressTxt.innerHTML = `${Math.round(p)} %<span class="progress-subtext">${subText}</span>`;
+}
+
+/** Creates a burst of confetti for a successful operation. */
+function confetti(){
+  const card = document.querySelector('#audioPanel .card');
+  for(let i = 0; i < 30; i++){
+    const dot = document.createElement('span');
+    dot.className = 'confetti';
+    dot.style.left = Math.random() * 100 + '%';
+    dot.style.top = Math.random() * 100 + '%';
+    dot.style.background = ['#2575fc', '#6a11cb', '#ff47a8'][Math.floor(Math.random() * 3)];
+    card.appendChild(dot);
+    setTimeout(() => dot.remove(), 600);
+  }
+}
+
+fileInput1.addEventListener('change', () => {
+  fileLabel1.textContent = '📁 ' + (fileInput1.files[0]?.name || 'Select an Audio File (MP3, WAV, M4A, etc.)');
+  saveBtn1.style.display = 'none';
+});
+
+uploadBtn.addEventListener('click', async () => {
+  const file = fileInput1.files[0];
+  if(!file) {
+    alert('Please select an audio file first.');
+    return;
+  }
+
+  // --- UI State Reset ---
+  uploadBtn.disabled = true;
+  uploadBtn.style.display = 'none';
+  ring.style.display = 'block';
+  saveBtn1.style.display = 'none';
+  setProgress(0, 'Uploading...');
+  srtText = '';
+  const targetLang = langSel.value;
+  
+  try {
+    const uploadHeaders = { authorization: ASSEMBLY_AI_KEY };
+    
+    // 1. Upload Audio File
+    const upRes = await fetch(`${ASSEMBLY_API_BASE_URL}/upload`, { 
+      method: 'POST', 
+      headers: uploadHeaders, 
+      body: file 
+    }).then(r => r.json());
+
+    if(upRes.error) throw new Error(upRes.error);
+    setProgress(5, 'Upload Complete. Starting Job...');
+
+    // 2. Start Transcription Job
+    const transcriptHeaders = { authorization: ASSEMBLY_AI_KEY, 'content-type': 'application/json' };
+    const jobRes = await fetch(`${ASSEMBLY_API_BASE_URL}/transcript`, {
+      method: 'POST',
+      headers: transcriptHeaders,
+      body: JSON.stringify({ 
+        audio_url: upRes.upload_url, 
+        language_code: targetLang,
+        // The API defaults to text; we'll fetch SRT later.
+      })
+    }).then(r => r.json());
+
+    if(jobRes.error) throw new Error(jobRes.error);
+    const { id } = jobRes;
+    let status = jobRes.status;
+
+    // 3. Poll for Completion (This is where the animation updates)
+    while(status !== 'completed' && status !== 'error' && status !== 'failed') {
+      await new Promise(r => setTimeout(r, TIMEOUT_POLL));
+      
+      const poll = await fetch(`${ASSEMBLY_API_BASE_URL}/transcript/${id}`, { 
+        headers: { authorization: ASSEMBLY_AI_KEY } 
+      }).then(r => r.json());
+      
+      status = poll.status;
+      if(status === 'error' || status === 'failed') throw new Error(poll.error || 'Transcription failed.');
+      
+      let progress = 0;
+      let subText = '';
+      if (poll.status === 'queued') {
+          progress = 25; subText = 'In Queue...';
+      } else if (poll.status === 'processing') {
+          progress = 50; subText = 'Transcribing Audio...';
+          // If duration is available, a more accurate progress could be calculated, but AssemblyAI doesn't provide it linearly.
+      } else if (poll.status === 'completed') {
+          progress = 100; subText = 'Finalizing SRT...';
+      }
+      setProgress(progress, subText);
+    }
+    
+    // 4. Retrieve SRT Content
+    const srtRes = await fetch(`${ASSEMBLY_API_BASE_URL}/transcript/${id}/srt`, {
+      headers: { authorization: ASSEMBLY_AI_KEY }
+    });
+    
+    if (!srtRes.ok) throw new Error(`Failed to retrieve SRT: ${srtRes.statusText}`);
+
+    srtText = await srtRes.text();
+    setProgress(100, 'Success!');
+    confetti();
+    saveBtn1.style.display = 'block';
+    
+  } catch(err) {
+    alert('Transcription Failed: ' + err.message);
+    setProgress(0, 'Error!');
+  } finally {
+    uploadBtn.disabled = false;
+    ring.style.display = 'none';
+    uploadBtn.style.display = 'block';
+  }
+});
+
+saveBtn1.addEventListener('click', () => {
+  if(!srtText) return;
+  const blob = new Blob([srtText], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const baseName = fileInput1.files[0]?.name.replace(/\.[^/.]+$/, "") || 'transcribed_audio';
+  a.download = baseName + '.srt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+/* =========================================================== */
+/* PANEL 2 – SRT ➜ CKB                      */
+/* =========================================================== */
+
+/**
+ * Executes translation via a secure server-side API call (simulated).
+ * Using the unsupported client endpoint for demonstration purposes only.
+ * In production, this must call a secured backend server.
+ */
+async function professionalTranslate(text, sl='auto', tl='ckb'){
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=` + encodeURIComponent(text);
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`Translation API failed with status ${r.status}`);
+    const j = await r.json();
+    return j[0].map(item => item[0]).join('');
+}
+
+const drop = document.getElementById('drop');
+const dropTxt = document.getElementById('dropTxt');
+const browseBtn2 = document.getElementById('browseBtn2');
+const fileIn2 = document.getElementById('fileInput2');
+const srcLang = document.getElementById('srcLang');
+const prog = document.getElementById('prog');
+const stat = document.getElementById('stat');
+const prev = document.getElementById('prev');
+const counter = document.getElementById('counter');
+const goBtn = document.getElementById('goBtn');
+const saveBtn2 = document.getElementById('saveBtn2');
+let file2, subs = [], trans = [];
+
+// Drag and Drop
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('hover') });
+drop.addEventListener('dragleave', () => drop.classList.remove('hover'));
+drop.addEventListener('drop', e => { 
+  e.preventDefault(); 
+  drop.classList.remove('hover'); 
+  const f = e.dataTransfer.files[0];
+  if(f && f.name.toLowerCase().endsWith('.srt')) loadSRT2(f);
+});
+
+browseBtn2.onclick = () => fileIn2.click();
+fileIn2.onchange = () => { const f = fileIn2.files[0]; if(f) loadSRT2(f); };
+
+function loadSRT2(f){
+  file2 = f;
+  dropTxt.textContent = f.name;
+  goBtn.disabled = true;
+  saveBtn2.disabled = true;
+  saveBtn2.classList.remove('success');
+  prog.value = 0;
+  stat.textContent = 'Loading file...';
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      subs = parseSRT(reader.result);
+      preview2(subs, subs.length); // Preview original
+      goBtn.disabled = subs.length === 0;
+      stat.textContent = `File loaded. Ready to translate ${subs.length} blocks.`;
+    } catch (e) {
+      alert('Error parsing SRT file: ' + e.message);
+      stat.textContent = 'Error loading file.';
+    }
+  };
+  reader.readAsText(f, 'utf-8');
+}
+
+function parseSRT(text){
+  const raw = text.trim().split(/\n\s*\n/);
+  const blocks = [];
+  for(const b of raw){
+    const lines = b.split(/\n/).map(l => l.trim()).filter(Boolean);
+    if(lines.length >= 2 && /^\d+$/.test(lines[0]) && lines[1].includes('-->')){
+      blocks.push({
+        idx: lines[0],
+        time: lines[1],
+        text: lines.slice(2).join('\n')
+      });
+    }
+  }
+  return blocks;
+}
+
+/**
+ * Displays the current subtitle list in the preview box.
+ * @param {Array<Object>} list - The list of subtitle objects.
+ * @param {number} totalCount - The total number of original blocks.
+ */
+function preview2(list, totalCount){
+  prev.textContent = list.map(s => `${s.idx}\n${s.time}\n${s.text}`).join('\n\n');
+  counter.textContent = `${list.length} / ${totalCount || subs.length}`;
+}
+
+goBtn.onclick = async () => {
+  if(!subs.length) return;
+  
+  // --- UI State Setup ---
+  goBtn.disabled = true;
+  saveBtn2.disabled = true;
+  saveBtn2.classList.remove('success');
+  prog.value = 0;
+  trans = [];
+  
+  const total = subs.length;
+  const source = srcLang.value;
+  stat.textContent = `Starting translation of ${total} blocks...`;
+
+  for(let i = 0; i < total; i++){
+    try{
+      const translatedText = await professionalTranslate(subs[i].text, source, 'ckb');
+      trans.push({...subs[i], text: translatedText});
+    } catch(e) {
+      stat.textContent = '❌ Translation error at block ' + (i+1) + ': ' + e.message;
+      goBtn.disabled = false;
+      return;
+    }
+    
+    // Update progress and status
+    prog.value = (i + 1) / total * 100;
+    stat.textContent = `Translated ${i + 1} of ${total} blocks...`;
+    
+    // Update preview intermittently
+    if ((i + 1) % 50 === 0 || i === total - 1) {
+        preview2(trans, total);
+    }
+  }
+  
+  // --- Final UI State ---
+  stat.textContent = `✅ Translation Complete! (${total} blocks saved to memory)`;
+  saveBtn2.disabled = false;
+  saveBtn2.classList.add('success');
+  goBtn.disabled = false;
+  setTimeout(() => saveBtn2.classList.remove('success'), 1200);
+};
+
+saveBtn2.onclick = () => {
+  if(!trans.length) return;
+  const translatedSRT = trans.map(s => `${s.idx}\n${s.time}\n${s.text}`).join('\n\n');
+  const blob = new Blob([translatedSRT], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  
+  const baseName = file2.name.replace(/\.srt$/i, '') || 'translated_subtitle';
+  a.download = `${baseName}_ckb.srt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>
